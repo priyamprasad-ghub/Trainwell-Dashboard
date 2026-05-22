@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trainwell · YouTube Partnerships</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --bg:         #0b0f1a;
+    --surface:    #131929;
+    --border:     #1e2d45;
+    --muted:      #2a3f5f;
+    --text:       #e2eaf6;
+    --text-dim:   #6b82a3;
+    --text-faint: #3d5070;
+    --accent:     #3b82f6;
+    --accent-dim: #1d3a6b;
+    --green:      #22c55e;
+    --green-dim:  #14532d;
+    --amber:      #f59e0b;
+    --amber-dim:  #451a03;
+    --red:        #ef4444;
+    --red-dim:    #450a0a;
+    --purple:     #a78bfa;
+    --teal:       #2dd4bf;
+    --mono:       'DM Mono', monospace;
+    --sans:       'DM Sans', sans-serif;
+    --r:          6px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── LAYOUT ── */
+  .shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+  }
+  .logo-text { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  .logo-sub  { font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
+
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .last-updated {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+  .refresh-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 6px 12px;
+    border-radius: var(--r);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .refresh-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin-bottom: 12px;
+  }
+
+  /* ── GRID ── */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+
+  @media (max-width: 900px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+
+  /* ── STAT CARDS ── */
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .stat-value {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+  .stat-green { color: var(--green); }
+  .stat-amber { color: var(--amber); }
+  .stat-blue  { color: var(--accent); }
+  .stat-red   { color: var(--red); }
+
+  /* ── BUDGET BAR ── */
+  .budget-card { grid-column: span 2; }
+  .budget-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .budget-labels { font-size: 12px; color: var(--text-dim); }
+  .budget-numbers { font-family: var(--mono); font-size: 12px; }
+  .bar-track {
+    height: 10px;
+    background: var(--muted);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--teal));
+    border-radius: 99px;
+    transition: width 0.8s cubic-bezier(.25,.46,.45,.94);
+  }
+  .bar-fill.warning { background: linear-gradient(90deg, var(--amber), var(--red)); }
+  .budget-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-faint);
+    font-family: var(--mono);
+  }
+
+  /* ── GENRE BARS ── */
+  .genre-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .genre-label {
+    width: 130px;
+    font-size: 12px;
+    color: var(--text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+  .genre-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--muted);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .genre-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+  }
+  .genre-amount {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    width: 68px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── PIPELINE TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    font-size: 11px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    padding: 12px 14px;
+    text-align: left;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(59,130,246,0.04); }
+  tbody td {
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .td-mono { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+
+  /* ── STATUS PILL ── */
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  .pill-pitched     { background: var(--muted);      color: var(--text-dim); }
+  .pill-contracted  { background: var(--accent-dim); color: var(--accent); }
+  .pill-concept     { background: #2d1b69;            color: var(--purple); }
+  .pill-draft       { background: var(--amber-dim);  color: var(--amber); }
+  .pill-live        { background: var(--green-dim);  color: var(--green); }
+  .pill-complete    { background: #1a2e1a;            color: #4ade80; }
+  .pill-default     { background: var(--muted);      color: var(--text-dim); }
+
+  /* ── REMINDER FLAG ── */
+  .flag {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--r);
+    margin-bottom: 8px;
+    border-left: 3px solid;
+  }
+  .flag-overdue  { background: rgba(239,68,68,0.08);  border-color: var(--red);   }
+  .flag-upcoming { background: rgba(245,158,11,0.08); border-color: var(--amber); }
+  .flag-info     { background: rgba(59,130,246,0.08); border-color: var(--accent); }
+  .flag-creator  { font-weight: 500; font-size: 13px; }
+  .flag-detail   { font-size: 12px; color: var(--text-dim); margin-top: 2px; font-family: var(--mono); }
+
+  /* ── LIVE LIST ── */
+  .live-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .live-item:last-child { border-bottom: none; }
+  .live-name { font-weight: 500; font-size: 13px; }
+  .live-meta { font-size: 11px; color: var(--text-dim); font-family: var(--mono); margin-top: 2px; }
+  .live-date { font-family: var(--mono); font-size: 12px; color: var(--teal); white-space: nowrap; }
+
+  /* ── MONTH TABS ── */
+  .filter-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 13px;
+    padding: 32px;
+    font-family: var(--mono);
+  }
+
+  /* ── LOADING ── */
+  #loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+    gap: 12px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .spinner {
+    width: 28px; height: 28px;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── ERROR BANNER ── */
+  .error-banner {
+    background: var(--red-dim);
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: var(--r);
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    font-family: var(--mono);
+  }
+
+  /* ── GENRE COLOR PALETTE ── */
+  .gc-0 { background: var(--accent); }
+  .gc-1 { background: var(--teal); }
+  .gc-2 { background: var(--purple); }
+  .gc-3 { background: var(--amber); }
+  .gc-4 { background: var(--green); }
+  .gc-5 { background: #f472b6; }
+  .gc-6 { background: #fb923c; }
+  .gc-7 { background: #34d399; }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- REPLACE THIS URL with your deployed Apps Script URL -->
+<!-- ════════════════════════════════════════════════════ -->
+<script>
+  const DATA_URL = "https://script.google.com/a/macros/trainwell.net/s/AKfycbwj9MSqEecWZIPeY9xJtquTP0KWfWB1e95MNapk7jcNDEzeeOZJRgBR7_0M37Uhc0gn/exec";
+  // Example: "https://script.google.com/macros/s/AKfycbx.../exec"
+</script>
+
+<div class="shell">
+  <header>
+    <div class="logo">
+      <div class="logo-mark">▶</div>
+      <div>
+        <div class="logo-text">Trainwell</div>
+        <div class="logo-sub">YouTube Partnerships</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="last-updated" id="last-updated">—</div>
+      <button class="refresh-btn" onclick="loadData()">↻ Refresh</button>
+    </div>
+  </header>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    Loading dashboard data...
+  </div>
+
+  <div id="main" style="display:none">
+    <div id="error-banner" class="error-banner" style="display:none"></div>
+
+    <!-- ── ROW 1: KPI STATS ── -->
+    <div class="section-title">Overview</div>
+    <div class="grid-4" style="margin-bottom:24px">
+      <div class="card">
+        <div class="stat-label">Total Deals</div>
+        <div class="stat-value stat-blue" id="kpi-total">—</div>
+        <div class="stat-sub" id="kpi-total-sub">active pipeline</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Live This Month</div>
+        <div class="stat-value stat-green" id="kpi-live">—</div>
+        <div class="stat-sub" id="kpi-live-sub">scheduled</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Reminders</div>
+        <div class="stat-value stat-amber" id="kpi-reminders">—</div>
+        <div class="stat-sub" id="kpi-reminders-sub">need attention</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Budget Remaining</div>
+        <div class="stat-value" id="kpi-remaining">—</div>
+        <div class="stat-sub" id="kpi-remaining-sub">this month</div>
+      </div>
+    </div>
+
+    <!-- ── ROW 2: BUDGET + GENRE ── -->
+    <div class="grid-2">
+      <div class="card" style="grid-column: span 1">
+        <div class="section-title">Monthly Budget Fill</div>
+        <div id="budget-section"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Budget by Genre</div>
+        <div id="genre-section"></div>
+      </div>
+    </div>
+
+    <!-- ── ROW 3: REMINDERS + LIVE ── -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="section-title">Action Required</div>
+        <div id="reminders-section"></div>
+      </div>
+      <div class="card">
+        <div class="section-title" id="live-title">Going Live This Month</div>
+        <div id="live-section"></div>
+      </div>
+    </div>
+
+    <!-- ── ROW 4: PIPELINE TABLE ── -->
+    <div class="section-title">Full Pipeline</div>
+    <div class="filter-row" id="month-filters"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Creator</th>
+            <th>Agency</th>
+            <th>Genre</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Concept Due</th>
+            <th>Draft Due</th>
+            <th>Live Date</th>
+          </tr>
+        </thead>
+        <tbody id="pipeline-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+let ALL_DATA = null;
+let activeMonth = "all";
+
+async function loadData() {
+  document.getElementById("loading").style.display = "flex";
+  document.getElementById("main").style.display = "none";
+
+  try {
+    const res = await fetch(DATA_URL + "?t=" + Date.now());
+    const data = await res.json();
+    ALL_DATA = data;
+    renderDashboard(data);
+  } catch (e) {
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("main").style.display = "block";
+    const eb = document.getElementById("error-banner");
+    eb.style.display = "block";
+    eb.textContent = "Could not load data. Check your Apps Script URL and deployment settings. Error: " + e.message;
+  }
+}
+
+// ── RENDER ────────────────────────────────────────────
+function renderDashboard(d) {
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("main").style.display = "block";
+
+  const ts = new Date(d.lastUpdated);
+  document.getElementById("last-updated").textContent =
+    "Updated " + ts.toLocaleDateString("en-US", { month:"short", day:"numeric" }) +
+    " " + ts.toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit" });
+
+  // KPIs
+  const pct = Math.round(d.filledThisMonth / d.monthlyBudget * 100);
+  document.getElementById("kpi-total").textContent = d.totalDeals;
+  document.getElementById("kpi-live").textContent = d.goingLiveThisMonth.length;
+  document.getElementById("kpi-reminders").textContent = d.reminders.length;
+  document.getElementById("kpi-reminders-sub").textContent =
+    d.reminders.filter(r => r.overdue).length + " overdue";
+
+  const rem = d.remainingThisMonth || 0;
+  const remEl = document.getElementById("kpi-remaining");
+  remEl.textContent = "$" + (Math.abs(rem) || 0).toLocaleString();
+  remEl.className = "stat-value " + (rem < 0 ? "stat-red" : rem < (d.monthlyBudget || 0) * 0.1 ? "stat-amber" : "stat-green");
+  document.getElementById("kpi-remaining-sub").textContent =
+    (rem < 0 ? "over budget" : pct + "% filled");
+
+  renderBudget(d);
+  renderGenre(d);
+  renderReminders(d.reminders);
+  renderLive(d.goingLiveThisMonth);
+  renderMonthFilters(d);
+  renderTable(d.deals, activeMonth);
+}
+
+function renderBudget(d) {
+  const now = new Date();
+  const currentMonthKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  const months = Object.entries(d.budgetByMonth)
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .filter(([month]) => month >= currentMonthKey);
+
+  let html = "";
+  months.forEach(([month, filled]) => {
+    const pct = Math.min(100, Math.round(filled / d.monthlyBudget * 100));
+    const warning = pct > 90 ? " warning" : "";
+    html += `
+      <div style="margin-bottom:14px">
+        <div class="budget-row">
+          <span class="budget-labels">${formatMonthLabel(month)}</span>
+          <span class="budget-numbers">$${filled.toLocaleString()} / $${d.monthlyBudget.toLocaleString()}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill${warning}" style="width:${pct}%"></div>
+        </div>
+        <div class="budget-meta">
+          <span>${pct}% filled</span>
+          <span>$${Math.max(0, d.monthlyBudget - filled).toLocaleString()} left</span>
+        </div>
+      </div>`;
+  });
+
+  document.getElementById("budget-section").innerHTML = html || '<div class="empty">No budget data</div>';
+}
+
+function renderGenre(d) {
+  const genres = Object.entries(d.budgetByGenre)
+    .sort((a, b) => b[1] - a[1]);
+  const max = genres[0]?.[1] || 1;
+  let html = "";
+  genres.forEach(([genre, amount], i) => {
+    const pct = Math.round(amount / max * 100);
+    html += `
+      <div class="genre-row">
+        <div class="genre-label">${genre}</div>
+        <div class="genre-bar-track">
+          <div class="genre-bar-fill gc-${i % 8}" style="width:${pct}%"></div>
+        </div>
+        <div class="genre-amount">$${(amount/1000).toFixed(1)}k</div>
+      </div>`;
+  });
+  document.getElementById("genre-section").innerHTML = html || '<div class="empty">No genre data</div>';
+}
+
+function renderReminders(reminders) {
+  if (!reminders.length) {
+    document.getElementById("reminders-section").innerHTML = '<div class="empty">No reminders right now 🎉</div>';
+    return;
+  }
+  const sorted = [...reminders].sort((a, b) => a.daysOut - b.daysOut);
+  let html = "";
+  sorted.forEach(r => {
+    const cls = r.overdue ? "flag-overdue" : "flag-upcoming";
+    const when = r.overdue
+      ? `OVERDUE — ${Math.abs(r.daysOut)}d ago`
+      : r.daysOut === 0 ? "DUE TODAY"
+      : `Due in ${r.daysOut}d`;
+    html += `
+      <div class="flag ${cls}">
+        <div>
+          <div class="flag-creator">${r.creator}</div>
+          <div class="flag-detail">${r.type} · ${r.date} · ${when}</div>
+        </div>
+      </div>`;
+  });
+  document.getElementById("reminders-section").innerHTML = html;
+}
+
+function renderLive(deals) {
+  document.getElementById("live-title").textContent =
+    `Going Live This Month (${deals.length})`;
+
+  if (!deals.length) {
+    document.getElementById("live-section").innerHTML = '<div class="empty">None scheduled yet</div>';
+    return;
+  }
+  const sorted = [...deals].sort((a, b) => (a.liveDate || "").localeCompare(b.liveDate || ""));
+  let html = "";
+  sorted.forEach(d => {
+    html += `
+      <div class="live-item">
+        <div>
+          <div class="live-name">${d.creator}</div>
+          <div class="live-meta">${d.genre || "—"} · ${d.agency || "—"}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="live-date">${d.liveDate}</div>
+          <div class="live-meta">$${(d.amount || 0).toLocaleString()}</div>
+        </div>
+      </div>`;
+  });
+  document.getElementById("live-section").innerHTML = html;
+}
+
+function renderMonthFilters(d) {
+  const months = [...new Set(d.deals.map(deal => deal.month).filter(Boolean))].sort();
+  let html = `<button class="filter-btn ${activeMonth === 'all' ? 'active' : ''}" onclick="setMonth('all')">All</button>`;
+  months.forEach(m => {
+    html += `<button class="filter-btn ${activeMonth === m ? 'active' : ''}" onclick="setMonth('${m}')">${formatMonthLabel(m)}</button>`;
+  });
+  document.getElementById("month-filters").innerHTML = html;
+}
+
+function setMonth(m) {
+  activeMonth = m;
+  if (ALL_DATA) {
+    renderMonthFilters(ALL_DATA);
+    renderTable(ALL_DATA.deals, m);
+  }
+}
+
+function renderTable(deals, monthFilter) {
+  const filtered = monthFilter === "all" ? deals : deals.filter(d => d.month === monthFilter);
+  if (!filtered.length) {
+    document.getElementById("pipeline-tbody").innerHTML =
+      `<tr><td colspan="8" style="text-align:center;color:var(--text-faint);padding:32px;font-family:var(--mono);font-size:12px;">No deals found</td></tr>`;
+    return;
+  }
+  const sorted = [...filtered].sort((a, b) => (a.liveDate || "").localeCompare(b.liveDate || ""));
+  let html = "";
+  sorted.forEach(d => {
+    const statusClass = pillClass(d.status);
+    html += `
+      <tr>
+        <td style="font-weight:500">${d.channelUrl
+          ? `<a href="${d.channelUrl}" target="_blank" style="color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)">${d.creator}</a>`
+          : d.creator}</td>
+        <td class="td-mono">${d.agency || "—"}</td>
+        <td>${d.genre || "—"}</td>
+        <td class="td-mono">$${(d.amount || 0).toLocaleString()}</td>
+        <td><span class="pill ${statusClass}">${d.status || "—"}</span></td>
+        <td class="td-mono">${dateFlag(d.conceptDue)}</td>
+        <td class="td-mono">${dateFlag(d.draftDue)}</td>
+        <td class="td-mono" style="color:var(--teal)">${d.liveDate || "—"}</td>
+      </tr>`;
+  });
+  document.getElementById("pipeline-tbody").innerHTML = html;
+}
+
+// ── HELPERS ───────────────────────────────────────────
+function pillClass(status) {
+  if (!status) return "pill-default";
+  const s = status.toLowerCase();
+  if (s.includes("pitch")) return "pill-pitched";
+  if (s.includes("contract")) return "pill-contracted";
+  if (s.includes("concept")) return "pill-concept";
+  if (s.includes("draft")) return "pill-draft";
+  if (s.includes("live")) return "pill-live";
+  if (s.includes("complete") || s.includes("done")) return "pill-complete";
+  return "pill-default";
+}
+
+function dateFlag(dateStr) {
+  if (!dateStr) return "—";
+  const d = new Date(dateStr);
+  const now = new Date();
+  const days = Math.ceil((d - now) / 86400000);
+  if (isNaN(days)) return dateStr;
+  if (days < 0) return `<span style="color:var(--red)">${dateStr}</span>`;
+  if (days <= 3) return `<span style="color:var(--amber)">${dateStr}</span>`;
+  return dateStr;
+}
+
+function formatMonthLabel(key) {
+  if (!key || !key.includes("-")) return key;
+  const [y, m] = key.split("-");
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return (months[parseInt(m) - 1] || m) + " " + y;
+}
+
+// ── INIT ──────────────────────────────────────────────
+loadData();
+// Auto-refresh every 6 hours
+setInterval(loadData, 6 * 60 * 60 * 1000);
+</script>
+</body>
+</html>
